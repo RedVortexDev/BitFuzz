@@ -11,4 +11,5 @@ dependencyResolutionManagement {
 }
 
 include("buffer")
+include("buffer-netty")
 include("buffer-nio")
