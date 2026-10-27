@@ -15,3 +15,4 @@ include("buffer-netty")
 include("buffer-nio")
 
 include("schema-api")
+include("schema-core")
