@@ -23,6 +23,7 @@
             <option value="$PROJECT_DIR$/buffer-netty" />
             <option value="$PROJECT_DIR$/buffer-nio" />
             <option value="$PROJECT_DIR$/buildSrc" />
+            <option value="$PROJECT_DIR$/schema-api" />
           </set>
         </option>
         <option name="myGradleHome" value="" />

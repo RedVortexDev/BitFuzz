@@ -13,3 +13,5 @@ dependencyResolutionManagement {
 include("buffer")
 include("buffer-netty")
 include("buffer-nio")
+
+include("schema-api")
