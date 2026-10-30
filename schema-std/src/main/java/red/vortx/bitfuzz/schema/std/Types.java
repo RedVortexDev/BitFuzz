@@ -1,9 +1,12 @@
 package red.vortx.bitfuzz.schema.std;
 
 import red.vortx.bitfuzz.schema.api.field.type.EndiannessTypeSpec;
+import red.vortx.bitfuzz.schema.api.field.type.SimpleType;
 import red.vortx.bitfuzz.schema.api.field.type.Type;
 import red.vortx.bitfuzz.schema.api.field.type.TypeSpec;
 import red.vortx.bitfuzz.schema.core.Primitives;
+
+import java.util.UUID;
 
 /// Standard types that can be used in a schema. Includes endianness aware types and extended types.
 public enum Types {
@@ -27,6 +30,25 @@ public enum Types {
     public static final Type<Double> DOUBLE_BE = Primitives.DOUBLE;
     public static final Type<Double> DOUBLE_LE = Primitives.DOUBLE_LE;
     public static final TypeSpec<Double> DOUBLE = new EndiannessTypeSpec<>(DOUBLE_BE, DOUBLE_LE);
+
+    // Base java
+
+    public static final Type<Boolean> BOOL = new BooleanType();
+
+    /// Does not follow schema endianness as the UUID byte order is fixed by the standard.
+    public static final Type<UUID> UUID = new SimpleType<>(UUID.class,
+            (writer, value) -> {
+                writer.writeLong(value.getMostSignificantBits());
+                writer.writeLong(value.getLeastSignificantBits());
+            },
+            reader -> new UUID(reader.readLong(), reader.readLong())
+    );
+
+    public static final TypeSpec<String> STRING = defaults -> new StringType(defaults.lengthType());
+
+    public static TypeSpec<String> string(final TypeSpec<Integer> lengthType) {
+        return defaults -> new StringType(lengthType.resolve(defaults));
+    }
 
     // Variable-length
 
