@@ -25,6 +25,7 @@
             <option value="$PROJECT_DIR$/buildSrc" />
             <option value="$PROJECT_DIR$/schema-api" />
             <option value="$PROJECT_DIR$/schema-core" />
+            <option value="$PROJECT_DIR$/schema-std" />
           </set>
         </option>
         <option name="myGradleHome" value="" />

@@ -16,3 +16,4 @@ include("buffer-nio")
 
 include("schema-api")
 include("schema-core")
+include("schema-std")
