@@ -5,4 +5,10 @@ module red.vortx.bitfuzz.fuzz.core {
     requires static transitive org.jspecify;
     requires transitive red.vortx.bitfuzz.fuzz.api;
     requires red.vortx.bitfuzz.schema.std;
+    requires red.vortx.bitfuzz.buffer.nio;
+
+    exports red.vortx.bitfuzz.fuzz.core;
+    exports red.vortx.bitfuzz.fuzz.core.generator;
+    exports red.vortx.bitfuzz.fuzz.core.generator.provider;
+    exports red.vortx.bitfuzz.fuzz.core.generator.impl;
 }

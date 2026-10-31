@@ -19,3 +19,4 @@ include("schema-core")
 include("schema-std")
 
 include("fuzz-api")
+include("fuzz-core")
