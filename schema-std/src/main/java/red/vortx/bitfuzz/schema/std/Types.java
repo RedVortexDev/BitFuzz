@@ -6,6 +6,9 @@ import red.vortx.bitfuzz.schema.api.field.type.Type;
 import red.vortx.bitfuzz.schema.api.field.type.TypeSpec;
 import red.vortx.bitfuzz.schema.core.Primitives;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 /// Standard types that can be used in a schema. Includes endianness aware types and extended types.
@@ -54,5 +57,43 @@ public enum Types {
 
     public static final Type<Integer> VAR_INT = new VarIntType();
     public static final Type<Long> VAR_LONG = new VarLongType();
+
+    // Collections
+
+    public static <T> TypeSpec<List<T>> list(final TypeSpec<T> elementType) {
+        return defaults -> new ListType<>(
+                elementType.resolve(defaults),
+                defaults.lengthType()
+        );
+    }
+
+    public static <T> TypeSpec<List<T>> list(final TypeSpec<T> elementType, final TypeSpec<Integer> lengthType) {
+        return defaults -> new ListType<>(
+                elementType.resolve(defaults),
+                lengthType.resolve(defaults)
+        );
+    }
+
+    public static <K, V> TypeSpec<Map<K, V>> map(final TypeSpec<K> keyType, final TypeSpec<V> valueType) {
+        return defaults -> new MapType<>(
+                keyType.resolve(defaults),
+                valueType.resolve(defaults),
+                defaults.lengthType()
+        );
+    }
+
+    public static <K, V> TypeSpec<Map<K, V>> map(final TypeSpec<K> keyType, final TypeSpec<V> valueType, final TypeSpec<Integer> lengthType) {
+        return defaults -> new MapType<>(
+                keyType.resolve(defaults),
+                valueType.resolve(defaults),
+                lengthType.resolve(defaults)
+        );
+    }
+
+    // Extras
+
+    public static <T> TypeSpec<Optional<T>> optional(final TypeSpec<T> valueType) {
+        return defaults -> new OptionalType<>(valueType.resolve(defaults));
+    }
 
 }
