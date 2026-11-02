@@ -12,4 +12,5 @@ module red.vortx.bitfuzz.fuzz.core {
     exports red.vortx.bitfuzz.fuzz.core.generator.provider;
     exports red.vortx.bitfuzz.fuzz.core.generator.impl;
     exports red.vortx.bitfuzz.fuzz.core.mutator;
+    exports red.vortx.bitfuzz.fuzz.core.shrink;
 }
