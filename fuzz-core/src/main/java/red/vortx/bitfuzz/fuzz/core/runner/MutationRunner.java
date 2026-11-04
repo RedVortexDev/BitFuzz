@@ -13,6 +13,7 @@ import red.vortx.bitfuzz.schema.api.SchemaException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.random.RandomGenerator;
 
@@ -35,7 +36,13 @@ public record MutationRunner(Schema schema, SchemaGenerator generator, List<Muta
         if (mutators.isEmpty()) {
             throw new IllegalArgumentException("At least one mutator is required");
         }
+        if (maxFailures < 1) {
+            throw new IllegalArgumentException("maxFailures must be at least 1");
+        }
+        Objects.requireNonNull(schema, "schema");
+        Objects.requireNonNull(generator, "generator");
         mutators = List.copyOf(mutators);
+        Objects.requireNonNull(shrinker, "shrinker");
     }
 
     /// Creates a runner that generates values with the given lookup.
