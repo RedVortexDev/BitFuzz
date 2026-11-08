@@ -1,6 +1,6 @@
+- Pinning enums with @Tag annotations
 - Polymorphism via sealed interfaces and records that implement them
 - Raw bytes?
-- Enums
 - Fields that depend on previous fields
 - JUnit integration
 - some backwards compat
